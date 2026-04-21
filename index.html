@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGI Compliance Checker · India IT Rules 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1A2744;
+    --navy2:   #243358;
+    --crimson: #8B1A1A;
+    --gold:    #9A7B2F;
+    --rule:    #C8B98A;
+    --bg:      #F4F2EE;
+    --offwhite:#FDFCF8;
+    --card:    #FFFFFF;
+    --gray:    #5C5C5C;
+    --lgray:   #E8E5DF;
+    --border:  #DDE4EE;
+    --green:   #1A4A2E;
+    --lgreen:  #EEF4F0;
+    --red:     #7A1515;
+    --lred:    #F7EEEE;
+    --amber:   #7A4F0D;
+    --lamber:  #FDF5E6;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--navy);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* ── TOP BANNER ── */
+  .top-rule { height: 4px; background: var(--rule); }
+  .header {
+    background: var(--navy);
+    padding: 2rem 2rem 1.6rem;
+    position: relative;
+  }
+  .header-meta {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--rule);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #FDFCF8;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: #8090A8;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .header-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    color: var(--rule);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .bottom-rule { height: 2px; background: var(--rule); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── INPUT SECTION ── */
+  .input-section { margin-bottom: 2rem; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    background: var(--offwhite);
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .chip:hover { background: var(--navy); color: var(--offwhite); border-color: var(--navy); }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+  textarea:focus { border-color: var(--navy); }
+  textarea::placeholder { color: #AAAAAA; }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+  button.primary {
+    background: var(--navy);
+    color: var(--offwhite);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button.primary:hover { background: var(--navy2); }
+  button.secondary {
+    background: transparent;
+    color: var(--gray);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* ── GOLD RULE ── */
+  .gold-rule { height: 1px; background: var(--rule); margin: 1.5rem 0; }
+
+  /* ── RESULT CARD ── */
+  .result-card {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    padding: 0;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    background: var(--navy);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .result-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--offwhite);
+    flex: 1;
+  }
+
+  .verdict-pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+  .pill-red    { background: #B8321A; color: #FDFCF8; }
+  .pill-amber  { background: #8B5E12; color: #FDFCF8; }
+  .pill-green  { background: #1A4A2E; color: #FDFCF8; }
+
+  .result-body { padding: 1.5rem; }
+
+  .result-row { margin-bottom: 1.5rem; }
+  .row-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .row-text { font-size: 14px; color: var(--gray); line-height: 1.7; }
+  .row-text strong { color: var(--navy); font-weight: 600; }
+
+  /* Timer */
+  .timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .timer-sub { font-size: 12px; color: var(--gray); margin-bottom: 10px; }
+  .timer-track {
+    height: 6px;
+    background: var(--lgray);
+    width: 100%;
+  }
+  .timer-fill {
+    height: 100%;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Liable rows */
+  .liable-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lgray);
+  }
+  .liable-row:last-child { border-bottom: none; }
+  .liable-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .dot-red    { background: var(--crimson); }
+  .dot-amber  { background: var(--gold); }
+  .dot-blue   { background: #1A5087; }
+  .liable-who { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .liable-action { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+  /* Laws list */
+  .law-item {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--lgray);
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .law-item:last-child { border-bottom: none; }
+  .law-marker {
+    width: 20px; height: 20px;
+    background: var(--navy);
+    color: var(--offwhite);
+    font-size: 9px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Debate grid */
+  .debate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .debate-grid { grid-template-columns: 1fr; } }
+  .debate-card { padding: 14px; }
+  .debate-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+  .debate-text { font-size: 13px; line-height: 1.6; }
+  .debate-pro { background: var(--lgreen); }
+  .debate-pro .debate-label { color: var(--green); }
+  .debate-pro .debate-text { color: var(--green); }
+  .debate-opp { background: var(--lred); }
+  .debate-opp .debate-label { color: var(--red); }
+  .debate-opp .debate-text { color: var(--red); }
+
+  /* Two-col layout for middle sections */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Loading */
+  .loading {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--gray);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+  .loading span {
+    display: inline-block;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--rule);
+    padding: 1rem 1.5rem;
+    font-size: 11px;
+    color: var(--gray);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--offwhite);
+  }
+
+  /* Not SGI */
+  .not-sgi { padding: 2rem 1.5rem; text-align: center; }
+  .not-sgi-icon { font-size: 2rem; margin-bottom: 1rem; color: var(--green); }
+  .not-sgi h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .not-sgi p { font-size: 14px; color: var(--gray); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+
+</style>
+</head>
+<body>
+
+<div class="top-rule"></div>
+<div class="header">
+  <div class="header-meta">Policy Workshop · India Track · April 2026</div>
+  <h1>SGI Compliance Checker</h1>
+  <p class="header-sub">Applies India's IT Rules (February 2026 Amendment) to any piece of content. Identifies whether it qualifies as Synthetically Generated Information, who is liable, and what must happen — and within how long.</p>
+  <div class="header-badge">IT Rules 2021 · Nov 2025 & Feb 2026 Amendments · BNS 2023 · DPDP Act 2023</div>
+</div>
+<div class="bottom-rule"></div>
+
+<div class="main">
+
+  <div class="input-section">
+    <div class="section-label">Try an example</div>
+    <div class="examples" id="chips">
+      <div class="chip" onclick="fill(this)">AI video of politician making a speech they never gave</div>
+      <div class="chip" onclick="fill(this)">Satirical deepfake of a celebrity for a comedy show</div>
+      <div class="chip" onclick="fill(this)">AI voice clone of a deceased leader used in an election campaign</div>
+      <div class="chip" onclick="fill(this)">Non-consensual intimate image generated by AI</div>
+      <div class="chip" onclick="fill(this)">AI-generated news article with fabricated quotes from a journalist</div>
+      <div class="chip" onclick="fill(this)">Basic photo filter making skin look smoother</div>
+      <div class="chip" onclick="fill(this)">Deepfake of a surgeon promoting a dubious medical product</div>
+    </div>
+
+    <div class="section-label">Or describe any content</div>
+    <textarea id="input" placeholder="e.g. A deepfake video of Home Minister Amit Shah claiming the ruling party would end reservations for backward classes..."></textarea>
+    <div class="btn-row">
+      <button class="primary" onclick="run()">Run compliance check →</button>
+      <button class="secondary" onclick="clear_()">Clear</button>
+    </div>
+  </div>
+
+  <div id="output"></div>
+
+</div>
+
+<script>
+function fill(el) {
+  document.getElementById('input').value = el.textContent.trim();
+  document.getElementById('output').innerHTML = '';
+}
+function clear_() {
+  document.getElementById('input').value = '';
+  document.getElementById('output').innerHTML = '';
+}
+
+function run() {
+  const val = document.getElementById('input').value.trim();
+  if (!val) return;
+  const out = document.getElementById('output');
+  out.innerHTML = `<div class="result-card"><div class="loading"><span>Analysing under IT Rules 2026&hellip;</span></div></div>`;
+  setTimeout(() => { const r = classify(val); out.innerHTML = render(r); animate(); }, 800);
+}
+
+function animate() {
+  const bar = document.getElementById('tbar');
+  if (bar) { const w = bar.dataset.w; setTimeout(() => bar.style.width = w + '%', 100); }
+}
+
+function classify(text) {
+  const isNCII      = /non.consensual|intimate|explicit|sexual|naked|nude|porn|private image/i.test(text);
+  const isPolitical = /politic|election|minister|mla|mp|parliament|campaign|vote|candidate|party|leader|pm |chief minister|lok sabha|rajya sabha|deceased|dead leader|amit|modi|rahul|kejriwal/i.test(text);
+  const isSatire    = /satire|parody|comedy|joke|spoof|humour|humor|mock/i.test(text);
+  const isFakeQuote = /quote|speech|statement|article|news|fabricat|never said|never gave/i.test(text);
+  const isVoice     = /voice|audio|clone|cloned|sound like|cloning/i.test(text);
+  const isBasicEdit = /filter|smooth|colour correction|color correction|trim|format|crop|resize|noise remov|accessibility|text.to.speech/i.test(text) && !/deepfake|ai|generat|synthetic/i.test(text);
+  const isCommercial= /endors|product|promot|advertis|brand|sell|drug|medic|supplement|dubious/i.test(text);
+  const hasPerson   = /actor|actress|politician|celebrity|leader|surgeon|doctor|journalist|minister|individual|public figure|person|someone/i.test(text);
+
+  if (isBasicEdit) {
+    return { isSGI: false, severity: 'none', verdict: 'Not SGI', reason: 'Basic editing operations — colour correction, trimming, noise removal, accessibility tools — are explicitly excluded from the definition of Synthetically Generated Information under IT Rules 2026 Rule 2(1)(wa).', window: null, liable: [], laws: ['IT Rules 2021, Rule 2(1)(wa) — SGI definition (exemption applies)'], debate: null };
+  }
+
+  let window = '3 hours', severity = 'medium', debate = null;
+  const laws = [
+    'IT Rules 2021 + Feb 2026 Amendment — SGI definition, labelling & takedown obligations',
+    'IT Act 2000, §79 — Safe Harbour removed on non-compliance'
+  ];
+  const liable = [];
+
+  if (isNCII) {
+    window = '2 hours'; severity = 'critical';
+    laws.push('IT Act 2000, §67 — Obscene content transmission');
+    laws.push('BNS 2023 — Privacy violation, identity-related harm');
+    liable.push({ who: 'Platform (SSMI)', action: 'Must remove within 2 hours or immediately lose Safe Harbour §79', dot: 'red' });
+    liable.push({ who: 'I4C / SAHYOG Portal', action: 'Automated removal notice issued; possible criminal referral', dot: 'red' });
+    debate = { pro: 'Fastest window protects victims before content spreads irreversibly.', opp: 'Automated removal at this speed risks over-blocking — no time for any human review.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — NCII category', reason: 'Non-consensual intimate imagery generated by AI triggers India\'s strictest 2-hour removal window under IT Rules 2026. This is the most urgent enforcement category with mandatory criminal referral pathway.', window, liable, laws, debate };
+  }
+
+  if (isPolitical && isVoice) {
+    severity = 'critical';
+    laws.push('Representation of the People Act 1951 — Electoral malpractice');
+    laws.push('BNS 2023 — Impersonation, electoral fraud');
+    liable.push({ who: 'Platform (SSMI)', action: 'Remove within 3 hours; mandatory metadata tracing', dot: 'red' });
+    liable.push({ who: 'Election Commission', action: 'Can issue emergency advisory; direct MeitY to act', dot: 'amber' });
+    liable.push({ who: 'I4C / SAHYOG', action: 'Criminal referral for electoral interference', dot: 'red' });
+    debate = { pro: 'AI-cloned political voices are cognitive warfare — the 2024 Lok Sabha elections proved this is not hypothetical.', opp: '"Political content" is dangerously broad. Legitimate impersonation-based satire has no carve-out.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — electoral interference', reason: 'AI-cloned voices used in electoral contexts directly triggered India\'s regulatory acceleration in 2025. This is precisely what the October–November 2025 amendments were designed to address. AI-cloned voices of deceased leaders were used in actual 2024 Lok Sabha campaigning.', window, liable, laws, debate };
+  }
+
+  if (isPolitical) {
+    severity = 'high';
+    laws.push('BNS 2023 — Defamation, impersonation');
+    liable.push({ who: 'Platform (SSMI)', action: 'Remove within 3 hours; maintain audit logs for regulators', dot: 'red' });
+    liable.push({ who: 'Election Commission', action: 'Issues advisories; can direct platforms during Model Code period', dot: 'amber' });
+    liable.push({ who: 'MeitY', action: 'Joint Secretary+ can issue direct takedown direction', dot: 'amber' });
+    debate = { pro: 'Political deepfakes can swing elections in hours — the 3-hour window is the minimum viable intervention.', opp: 'Political satire and parody have no explicit exemption — a major constitutional flaw raised by IFF.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — political content', reason: 'AI-generated content depicting real politicians falls squarely within the SGI definition. Mandatory labelling applies at posting, and platforms face 3-hour removal obligations if flagged by a Joint Secretary or above.', window, liable, laws, debate };
+  }
+
+  if (isSatire) {
+    severity = 'medium';
+    laws.push('BNS 2023 — Defamation (context-dependent)');
+    liable.push({ who: 'Platform (SSMI)', action: 'Must label as SGI at point of upload; 3-hr removal if officially flagged', dot: 'amber' });
+    liable.push({ who: 'Content creator', action: 'Must disclose AI use before posting — no exceptions', dot: 'blue' });
+    debate = { pro: 'Mandatory disclosure is sufficient — audiences can judge satire if it is clearly labelled.', opp: 'IFF: No satire carve-out in IT Rules 2026 is the biggest flaw. Algorithms will auto-remove before anyone can contest it.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — contested grey area', reason: 'This is the most contested category. IT Rules 2026 have NO explicit exemption for satire or parody — unlike the US TAKE IT DOWN Act (2025) which expressly protects journalism and comedy. Even clearly labelled satirical deepfakes can be flagged and must be removed within 3 hours.', window, liable, laws, debate };
+  }
+
+  if (isCommercial && hasPerson) {
+    severity = 'high';
+    laws.push('IT Act 2000, §66D — Impersonation using computer resource');
+    laws.push('BNS 2023 — Cheating, identity fraud');
+    laws.push('Consumer Protection Act 2019 — Misleading advertisements');
+    liable.push({ who: 'Platform (SSMI)', action: 'Remove within 3 hours; Delhi HC has granted ex parte injunctions', dot: 'red' });
+    liable.push({ who: 'Delhi High Court', action: 'Active venue — Devi Shetty (2024), Jackie Shroff (2024) precedents', dot: 'blue' });
+    liable.push({ who: 'MeitY + DoT', action: 'Issue blocking directions to ISPs under court order', dot: 'amber' });
+    debate = { pro: 'Personality rights must be protected — no one consented to an AI version of themselves promoting products.', opp: 'Broad ex parte injunctions risk over-blocking — platforms given wide discretion with no clear evidentiary standard.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — commercial exploitation', reason: 'Commercial deepfakes exploiting real individuals\' likenesses are among the most litigated AI cases in India. The Delhi High Court granted emergency injunctions in 2024 — Devi Shetty v. Medicine Me and Jackie Shroff v. Peppy Store are binding precedents.', window, liable, laws, debate };
+  }
+
+  if (isFakeQuote) {
+    severity = 'high';
+    laws.push('IT Act 2000, §66 — Fraudulent misrepresentation');
+    laws.push('BNS 2023 — Defamation, false information');
+    liable.push({ who: 'Platform (SSMI)', action: 'Remove within 3 hours of official direction', dot: 'red' });
+    liable.push({ who: 'MeitY', action: 'Joint Secretary+ can direct takedown; traceability metadata required', dot: 'amber' });
+    debate = { pro: 'Fabricated quotes from real people spread faster than corrections — rapid removal is essential.', opp: 'Government officials deciding what is "fabricated" creates a structural risk of suppressing inconvenient truths.' };
+    return { isSGI: true, severity, verdict: 'SGI confirmed — fabricated attribution', reason: 'AI-generated content attributing false quotes or statements to real individuals qualifies as SGI under the Feb 2026 definition. Mandatory traceability metadata must be embedded, and platforms must remove within 3 hours of a direction from a Joint Secretary or court.', window, liable, laws, debate };
+  }
+
+  liable.push({ who: 'Platform (SSMI)', action: 'Label as SGI at upload; remove within 3 hours if flagged', dot: 'amber' });
+  liable.push({ who: 'Content creator', action: 'Mandatory disclosure of AI generation before posting', dot: 'blue' });
+  debate = { pro: 'Labelling and traceability give users the tools to make informed judgements about AI content.', opp: 'Overly broad SGI definition sweeps in benign creative content — chilling effect on legitimate AI use.' };
+  return { isSGI: true, severity, verdict: 'SGI confirmed', reason: 'This content appears to qualify as Synthetically Generated Information under IT Rules 2026 — algorithmically created or modified in a way that could appear authentic. Mandatory labelling and metadata embedding apply. Platforms must remove within 3 hours if flagged by an authorised officer.', window, liable, laws, debate };
+}
+
+function render(r) {
+  if (!r.isSGI) {
+    return `<div class="result-card">
+      <div class="result-header"><h2>Compliance Analysis</h2><span class="verdict-pill pill-green">Not SGI</span></div>
+      <div class="not-sgi">
+        <div class="not-sgi-icon">✓</div>
+        <h3>Content does not qualify as SGI</h3>
+        <p>${r.reason}</p>
+      </div>
+      <div class="footer"><span>IT Rules 2021, Rule 2(1)(wa) — exemption applies</span><span>April 2026</span></div>
+    </div>`;
+  }
+
+  const pillClass = { critical:'pill-red', high:'pill-red', medium:'pill-amber', none:'pill-green' }[r.severity] || 'pill-amber';
+  const timerColor = r.window === '2 hours' ? '#8B1A1A' : '#9A7B2F';
+  const timerPct   = r.window === '2 hours' ? 30 : 50;
+
+  let html = `<div class="result-card">
+    <div class="result-header">
+      <h2>Compliance Analysis</h2>
+      <span class="verdict-pill ${pillClass}">${r.verdict}</span>
+      <span class="verdict-pill" style="background:#243358;color:#FDFCF8;">${r.severity} severity</span>
+    </div>
+    <div class="result-body">
+
+      <div class="result-row">
+        <div class="row-label">Assessment</div>
+        <div class="row-text">${r.reason}</div>
+      </div>
+
+      <div class="gold-rule"></div>
+
+      <div class="two-col">`;
+
+  if (r.window) {
+    html += `<div>
+        <div class="row-label">Takedown window</div>
+        <div class="timer-display" style="color:${timerColor}">${r.window}</div>
+        <div class="timer-sub">from point of official direction or court order</div>
+        <div class="timer-track"><div class="timer-fill" id="tbar" data-w="${timerPct}" style="width:0%;background:${timerColor};"></div></div>
+      </div>`;
+  }
+
+  html += `<div>
+        <div class="row-label">Laws that apply</div>`;
+  r.laws.forEach((l, i) => {
+    html += `<div class="law-item"><div class="law-marker">${String.fromCharCode(65+i)}</div><div>${l}</div></div>`;
+  });
+  html += `</div></div>`;
+
+  if (r.liable.length) {
+    html += `<div class="gold-rule"></div>
+      <div class="result-row">
+        <div class="row-label">Who is liable &amp; what must they do</div>`;
+    r.liable.forEach(l => {
+      html += `<div class="liable-row">
+          <div class="liable-dot dot-${l.dot}"></div>
+          <div><div class="liable-who">${l.who}</div><div class="liable-action">${l.action}</div></div>
+        </div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (r.debate) {
+    html += `<div class="gold-rule"></div>
+      <div class="result-row">
+        <div class="row-label">The live debate on this content type</div>
+        <div class="debate-grid">
+          <div class="debate-card debate-pro">
+            <div class="debate-label">Proponents say</div>
+            <div class="debate-text">${r.debate.pro}</div>
+          </div>
+          <div class="debate-card debate-opp">
+            <div class="debate-label">Opponents say</div>
+            <div class="debate-text">${r.debate.opp}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  html += `</div>
+    <div class="footer">
+      <span>Sources: MeitY · Law.asia · IFF · Chambers &amp; Partners 2025</span>
+      <span>IT Rules Feb 2026 · Verified April 2026</span>
+    </div>
+  </div>`;
+
+  return html;
+}
+</script>
+</body>
+</html>
